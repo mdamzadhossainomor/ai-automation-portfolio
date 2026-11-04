@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import Art from "@/components/art";
 import { ZoomIcon } from "@/components/icons";
 import { PROJECTS } from "@/lib/data";
 
@@ -29,7 +29,7 @@ export default function WorkViewer() {
         {PROJECTS.map((p, n) => (
           <article
             key={p.title}
-            className="card wcard zoomable"
+            className="card wcard wzoom"
             data-r
             tabIndex={0}
             role="button"
@@ -42,8 +42,9 @@ export default function WorkViewer() {
               }
             }}
           >
-            <div className="artwrap">
-              <Art kind={p.art} hue={p.hue} />
+            <div className="imgbox">
+              <Image src={p.image} alt="" fill sizes="(min-width: 768px) 30vw, 88vw" className="pimg" />
+              <span className="proj-tag">{p.tag}</span>
               <span className="zoom">
                 <ZoomIcon />
               </span>
@@ -71,7 +72,8 @@ export default function WorkViewer() {
               &times;
             </button>
             <div className="vimg">
-              <Art kind={PROJECTS[sel].art} hue={PROJECTS[sel].hue} />
+              <Image src={PROJECTS[sel].image} alt="" fill sizes="720px" className="pimg" />
+              <span className="proj-tag">{PROJECTS[sel].tag}</span>
             </div>
             <div className="vtxt">
               <h3>{PROJECTS[sel].title}</h3>

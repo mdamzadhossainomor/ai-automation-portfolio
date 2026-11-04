@@ -118,71 +118,74 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type ArtKind = "chat" | "flow" | "sync";
-
 export type Project = {
   title: string;
   text: string;
-  art: ArtKind;
-  hue: number;
+  tag: string;
+  image: string;
 };
 
 export const PROJECTS: Project[] = [
   {
     title: "AI Support Assistant",
     text: "A website assistant that answers common visitor questions and passes harder ones to a person.",
-    art: "chat",
-    hue: 0,
+    tag: "AI Chatbot",
+    image: "/projects/p1.jpg",
   },
   {
     title: "Lead Capture Workflow",
     text: "A form-to-inbox flow that records new enquiries and sends an instant reply.",
-    art: "flow",
-    hue: 14,
+    tag: "Lead Generation",
+    image: "/projects/p2.jpg",
   },
   {
     title: "CRM Sync System",
     text: "Contact details kept up to date across a CRM and the tools around it.",
-    art: "sync",
-    hue: 28,
+    tag: "CRM Integration",
+    image: "/projects/p3.jpg",
   },
   {
     title: "Order Follow-up Automation",
     text: "Automatic follow-up messages sent after an order is placed.",
-    art: "chat",
-    hue: 0,
+    tag: "Automation",
+    image: "/projects/p4.jpg",
   },
   {
     title: "Website Chatbot",
     text: "A friendly chat widget that guides visitors to the page they need.",
-    art: "flow",
-    hue: 14,
+    tag: "AI Chatbot",
+    image: "/projects/p5.jpg",
   },
   {
     title: "Appointment Booking Flow",
     text: "Bookings, reminders and rescheduling handled without back-and-forth emails.",
-    art: "sync",
-    hue: 28,
+    tag: "Automation",
+    image: "/projects/p6.jpg",
   },
   {
     title: "Customer Feedback Collector",
     text: "Short feedback requests sent automatically and gathered in one place.",
-    art: "chat",
-    hue: 0,
+    tag: "Customer Support",
+    image: "/projects/p7.jpg",
   },
   {
     title: "Weekly Report Automation",
     text: "A weekly summary assembled from several tools and delivered by email.",
-    art: "flow",
-    hue: 14,
+    tag: "Reporting",
+    image: "/projects/p8.jpg",
   },
   {
     title: "Email Sorting Assistant",
     text: "Incoming emails labelled and routed to the right person.",
-    art: "sync",
-    hue: 28,
+    tag: "Automation",
+    image: "/projects/p9.jpg",
   },
 ];
+
+export const PROFILE = {
+  hero: "/images/profile.jpg",
+  about: "/images/portrait-2.jpg",
+};
 
 export const TOOLS = [
   "ChatGPT",

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Cta from "@/components/cta";
+import { PROFILE } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Me",
@@ -35,7 +37,17 @@ export default function AboutPage() {
             <div className="frame tilt">
               <div className="glow" />
               <div className="photo">
-                <span className="mono">ST</span>
+                <Image
+                  src={PROFILE.hero}
+                  alt="Sadia Tusnia Tinny"
+                  fill
+                  sizes="(min-width: 900px) 30vw, 82vw"
+                  className="pimg"
+                />
+                <span className="ptint" aria-hidden />
+                <span className="pstamp" aria-hidden>
+                  ST
+                </span>
               </div>
             </div>
           </div>

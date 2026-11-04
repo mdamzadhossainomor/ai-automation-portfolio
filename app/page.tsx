@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Art from "@/components/art";
+import Image from "next/image";
 import Cta from "@/components/cta";
 import Rotator from "@/components/rotator";
 import Stats from "@/components/stats";
@@ -7,6 +7,7 @@ import TestSlider from "@/components/test-slider";
 import { ArrowIcon, CheckIcon, Icon } from "@/components/icons";
 import {
   MARQUEE,
+  PROFILE,
   PROJECTS,
   SERVICES,
   TESTIMONIALS,
@@ -75,7 +76,18 @@ export default function HomePage() {
             <div className="frame tilt">
               <div className="glow" />
               <div className="photo">
-                <span className="mono">ST</span>
+                <Image
+                  src={PROFILE.hero}
+                  alt="Portrait of Sadia Tusnia Tinny"
+                  fill
+                  priority
+                  sizes="(min-width: 960px) 40vw, 88vw"
+                  className="pimg"
+                />
+                <span className="ptint" aria-hidden />
+                <span className="pstamp" aria-hidden>
+                  ST
+                </span>
               </div>
               <div className="fcard f0">
                 <b>10+</b>
@@ -114,8 +126,11 @@ export default function HomePage() {
             <p>Practical AI solutions that remove busywork and keep your business moving.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
-            {SERVICES.map((s) => (
-              <article className="card" data-r key={s.title}>
+            {SERVICES.map((s, n) => (
+              <article className="card snum" data-r key={s.title}>
+                <span className="cnum" aria-hidden>
+                  {String(n + 1).padStart(2, "0")}
+                </span>
                 <span className="ico">
                   <Icon name={s.icon} />
                 </span>
@@ -149,9 +164,10 @@ export default function HomePage() {
           </div>
           <div className="grid md:grid-cols-2 gap-5">
             {PROJECTS.slice(0, 4).map((p) => (
-              <Link className="proj" href="/my-work" data-r key={p.title}>
-                <div className="ph">
-                  <Art kind={p.art} hue={p.hue} />
+              <Link className="proj progressive" href="/my-work" data-r key={p.title}>
+                <div className="ph imgbox">
+                  <Image src={p.image} alt="" fill sizes="(min-width: 768px) 46vw, 90vw" className="pimg pz" />
+                  <span className="proj-tag">{p.tag}</span>
                 </div>
                 <div className="ov">
                   <h3>{p.title}</h3>
@@ -172,8 +188,15 @@ export default function HomePage() {
       <section className="sec">
         <div className="wrap about">
           <div className="ab-img" data-r>
-            <div className="photo">
-              <span className="mono">ST</span>
+            <div className="photo ab-photo">
+              <Image
+                src={PROFILE.about}
+                alt="Sadia Tusnia Tinny"
+                fill
+                sizes="(min-width: 900px) 38vw, 86vw"
+                className="pimg"
+              />
+              <span className="ptint" aria-hidden />
             </div>
             <div className="badge">
               <b>3+</b>

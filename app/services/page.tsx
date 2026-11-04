@@ -36,8 +36,11 @@ export default function ServicesPage() {
       <section className="sec tight">
         <div className="wrap">
           <div className="grid md:grid-cols-3 gap-5 items-start">
-            {SERVICES.map((s) => (
-              <article className="card" data-r key={s.title}>
+            {SERVICES.map((s, n) => (
+              <article className="card snum" data-r key={s.title}>
+                <span className="cnum" aria-hidden>
+                  {String(n + 1).padStart(2, "0")}
+                </span>
                 <div className="ctop">
                   <span className="ico">
                     <Icon name={s.icon} />
